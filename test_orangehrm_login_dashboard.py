@@ -1,6 +1,3 @@
-import os
-import pytest
-from selenium import webdriver
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support.ui import WebDriverWait
 from selenium.webdriver.support import expected_conditions as EC
@@ -9,16 +6,6 @@ BASE = "https://opensource-demo.orangehrmlive.com/web/index.php"
 LOGIN_URL = BASE + "/auth/login"
 DASHBOARD_URL = BASE + "/dashboard/index"
 
-
-@pytest.fixture
-def driver():
-    options = webdriver.ChromeOptions()
-    if os.getenv("HEADLESS") == "true":
-        options.add_argument("--headless=new")
-    options.add_argument("--window-size=1920,1080")
-    browser = webdriver.Chrome(options=options)
-    yield browser
-    browser.quit()
 
 def wait(driver):
     return WebDriverWait(driver, 20)
