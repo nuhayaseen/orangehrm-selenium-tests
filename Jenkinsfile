@@ -31,4 +31,4 @@ pipeline {
             publishHTML([reportDir: 'reports', reportFiles: 'report.html', reportName: 'Pytest HTML Report', keepAll: true, alwaysLinkToLastBuild: true, allowMissing: false])
         }
     }
-}
+}// trigger test
